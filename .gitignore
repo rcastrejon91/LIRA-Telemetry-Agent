@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.db
+*.sqlite*
+__pycache__/
+.bridge-venv/
+lira-model-cache/
