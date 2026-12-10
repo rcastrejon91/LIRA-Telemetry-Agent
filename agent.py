@@ -7,6 +7,7 @@ import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from reverse_engineering import dispatch_tool
 
 DB = os.environ.get('AGENT_DB', './telemetry.db')
 FIELDS = {'speed_mps': (int, float), 'battery_pct': (int, float), 'sensor_ok': (bool,), 'emergency_stop': (bool,)}
@@ -94,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
         if not hmac.compare_digest(self.headers.get('Authorization','').encode(), expected.encode()):
             self.send_json(401, {'error':'Unauthorized'})
             return
-        if self.path not in {'/telemetry','/ask'}:
+        if self.path not in {'/telemetry','/ask','/analyze'}:
             self.send_json(404, {'error':'Not found'})
             return
         try:
@@ -108,6 +109,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == '/telemetry':
                 store(body)
                 self.send_json(201, {'status':'stored'})
+            elif self.path == '/analyze':
+                self.send_json(200, dispatch_tool('analyze_artifact', body))
             else:
                 self.send_json(200, ask(body.get('question')))
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as exc:
