@@ -41,3 +41,9 @@ Use SSH port forwarding from your laptop (`ssh -L 8080:127.0.0.1:8080` followed 
 ## Verification
 
 Run `python3 -m unittest -v`. Unit tests use temporary data and mocked model calls to test dispatch, not actual inference. End-to-end model and AWS deployment checks require your running model and AWS account.
+
+## Contact
+
+Have a project or collaboration in mind? [Contact Ricardo](https://github.com/rcastrejon91/aitaskflo-platform/issues/new?template=project-inquiry.yml). GitHub sign-in is required, and inquiries are public; keep the first message to a non-sensitive project summary.
+
+[Explore more projects](https://github.com/rcastrejon91/aitaskflo-platform)
